@@ -13,8 +13,12 @@ public class MailService {
     @Inject
     private MailRepositoryImpl mailRepositoryImpl;
 
+    @MedirTiempo
     public void guardar(Mail mail){
         //mail.persist();
+        String nombreHilo = Thread.currentThread().getName();
+            System.out.println("nombre del hilo Mail Service: " + nombreHilo );
+            System.out.println("ID: "+Thread.currentThread().threadId());
         this.mailRepositoryImpl.persist(mail);
     }
 

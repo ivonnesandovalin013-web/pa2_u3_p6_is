@@ -22,31 +22,20 @@ public class Main {
     public static class App implements QuarkusApplication{
 
         @Inject
-        private MailService mailService;
-        @Inject
-        private ReporteService reporteService;
+        private FacturaService facturaService;
 
         @Override
         public int run(String... args) throws Exception {
-            System.out.println("Prueba de nuevo proyecto");
-            Mail mail = new Mail();
-            mail.setDestinatario("nayely@gmail.com");
-            mail.setAsusnto("Holaaa");
-            mail.setFechaEnvio(LocalDate.of(2020, 05, 02));
 
-            this.mailService.guardar(mail);
+            String nombreHilo = Thread.currentThread().getName();
+            System.out.println("nombre del hilo Main: " + nombreHilo );
+            System.out.println("ID: "+Thread.currentThread().threadId());
+            Factura factura1 = new Factura();
+            factura1.setFecha(LocalDate.of(2025, 8, 3));
+            factura1.setNumero("0001-003");
+            factura1.setRuc("1245478590001");
 
-            Mail mailB = this.mailService.buscarPorId(1);
-            System.out.println(mailB.getDestinatario());
-
-            Reporte reporte = new Reporte();
-            reporte.setNombre("Reporte_Anomalias");
-            reporte.setEstado("Urgente");
-            reporte.setFechaGeneracion(LocalDate.of(2025, 10, 1));
-            this.reporteService.guardar(reporte);
-
-            Reporte reporteB = this.reporteService.buscarPorId(1);
-            System.out.println(reporteB.getNombre());
+            this.facturaService.guardar(factura1);
 
            return 0;
         }
