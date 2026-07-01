@@ -17,8 +17,8 @@ public class ReporteService {
     public void guardar(Reporte reporte){
 
         String nombreHilo = Thread.currentThread().getName();
-            System.out.println("nombre del hilo Reporte Service: " + nombreHilo );
-            System.out.println("ID: "+Thread.currentThread().threadId());
+        System.out.println("nombre del hilo Reporte Service: " + nombreHilo );
+        System.out.println("ID: "+Thread.currentThread().threadId());
         //reporte.persist(); //se podria omitir pero siempre vamos a usar una capa repository. 
         this.reporteRepositoryImpl.persist(reporte);
     }
