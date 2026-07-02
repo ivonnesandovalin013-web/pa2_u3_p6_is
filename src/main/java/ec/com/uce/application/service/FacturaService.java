@@ -26,8 +26,8 @@ public class FacturaService {
     public void guardar(Factura factura){
         //factura.persist(); //se podria omitir pero siempre vamos a usar una capa repository. 
         String nombreHilo = Thread.currentThread().getName();
-            System.out.println("nombre del hilo Factura Service: " + nombreHilo );
-            System.out.println("ID: "+Thread.currentThread().threadId());
+        System.out.println("nombre del hilo Factura Service: " + nombreHilo );
+        System.out.println("ID: "+Thread.currentThread().threadId());
         this.facturaRepositoryImpl.persist(factura);
         Reporte reporte = new Reporte();
         reporte.setNombre("Reparaciones");
@@ -46,8 +46,8 @@ public class FacturaService {
     }
     public Factura buscarPorId(Integer id){
 
-        return Factura.findById(id);
-       //return this.facturaRepositoryImpl.findById(id);//Ahora ya usamos el findById para buscarlo por id
+        //return Factura.findById(id);
+       return this.facturaRepositoryImpl.findById(id);//Ahora ya usamos el findById para buscarlo por id
     }
 
 }
