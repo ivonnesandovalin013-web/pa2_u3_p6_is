@@ -22,10 +22,10 @@ public class FacturaServiceParalelo {
     private FacturaRepositoryImpl facturaRepositoryImpl;
 
     @Inject
-    private ReporteService reporteService;
+    private ReporteServiceTarea reporteServiceTarea;
 
     @Inject
-    private MailService mailService;
+    private MailServiceTarea mailServiceTarea;
 
      @MedirTiempo
     public void guardar(Factura factura){
@@ -43,27 +43,29 @@ public class FacturaServiceParalelo {
         reporte.setNombre("Reparaciones");
         reporte.setEstado("Urgente");
         reporte.setFechaGeneracion(LocalDate.of(2000, 8, 03));
+        this.reporteServiceTarea.setReporte(reporte);
         //Para ejecutar usamos la clase que creamos para ejecutar la tarea
-        ReporteServiceTarea reporteTarea = new ReporteServiceTarea(reporte, reporteService);
-        Future<?> reporteFuture = executorService.submit(reporteTarea);
+        //ReporteServiceTarea reporteTarea = new ReporteServiceTarea(reporte);
+        Future<?> reporteFuture = executorService.submit(reporteServiceTarea);
 
         Mail mail = new Mail();
         mail.setDestinatario("naye@gmail.com");
         mail.setAsusnto("Solicitud de arriendo");
         mail.setFechaEnvio(LocalDate.of(2025, 8, 6));
         //Para ejecutar usamos la clase que creamos para ejecutar la tarea
-        MailServiceTarea mailTarea = new MailServiceTarea(mail, mailService);
-        Future<?> mailFuture = executorService.submit(mailTarea);
+        this.mailServiceTarea.setMail(mail);
+        Future<?> mailFuture = executorService.submit(mailServiceTarea);
 
+        try {
+            reporteFuture.get();
+            mailFuture.get();
+        } catch (Exception e) {
+            
+        }
+        
         //Cerramos el proceso de ejecución, para indicar que no voy a enviar mas tareas. 
-
         executorService.shutdown();
         //cuanto tiempo tarde el guardar reporte y guardar mail mediante interceptor
-        try {
-            Thread.sleep(20000);
-        } catch (InterruptedException e) {
-    
-        }
 
     }
 
