@@ -1,9 +1,13 @@
 package ec.com.uce;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import ec.com.uce.application.service.EstudianteService;
-
+import ec.com.uce.application.service.ReporteService;
 import ec.com.uce.domain.model.Estudiante2;
+import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -15,39 +19,27 @@ public class Main {
         Quarkus.run(App.class, args);
     }
 
-    public static class App implements QuarkusApplication{
+    public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
-
+        private ReporteService reporte;
 
         @Override
         public int run(String... args) throws Exception {
 
-         Estudiante2 estudiante2 = new Estudiante2();
+            List<Reporte> lista = new ArrayList<>();
 
-         estudiante2.setNombre("Ivonne Sandovalin");
-         estudiante2.setEdad(24);
-         this.estudianteService.guardar(estudiante2);
+            for (int i = 0; i < 10; i++) {
+                Reporte r1 = new Reporte();
 
-         Estudiante2 estudiante3 = new Estudiante2();
+                r1.setNombre("Archivo"+ i);
+                r1.setEstado("Urgente"+i);
+                r1.setFechaGeneracion(LocalDate.of(2025, 8, 2));
+                lista.add(r1);
+            }
 
-         estudiante3.setNombre("Naye Sandovalin");
-         estudiante3.setEdad(23);
-         this.estudianteService.guardar(estudiante3);
-
-         //Actualizar
-
-         Estudiante2 buscarEstudiante = this.estudianteService.buscar(2);
-
-         if(buscarEstudiante!= null){
-            buscarEstudiante.setEdad(20);
-            this.estudianteService.actualizar(buscarEstudiante);
-         }
-
-         //eliminar
-            this.estudianteService.eliminar(1);
-           return 0;
+            this.reporte.guardarListaDeReportes(lista);
+            return 0;
         }
 
     }
