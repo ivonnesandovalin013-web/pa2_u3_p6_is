@@ -1,5 +1,11 @@
 package ec.com.uce.application.service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Arrays;
+
+import ec.com.uce.domain.model.Auditoria;
+import jakarta.inject.Inject;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
@@ -8,22 +14,41 @@ import jakarta.interceptor.InvocationContext;
 @MedirTiempo
 public class MedirTiempoInterceptor {
 
+    @Inject
+    private AuditoriaService auditoriaService;
+
     @AroundInvoke
     public Object medir(InvocationContext context)throws Exception{
-        String nombre = context.getMethod().getName();
 
-        long inicio = System.currentTimeMillis();
-        System.out.println("Iniciando Metodo: " + nombre);
-        
-        Object resultado = context.proceed();
+        LocalDateTime fechaHoraInicio = LocalDateTime.now();
+        long tiempoInicio = System.currentTimeMillis();
 
-        long fin = System.currentTimeMillis();
+        Object resultado;
+        try {
+            
+            resultado = context.proceed(); 
+        } finally {
+            
+            long tiempoFin = System.currentTimeMillis();
+            long tiempoEjecucionMs = tiempoFin - tiempoInicio;
 
-        long tiempo = fin - inicio;
+            
+            String nombreMetodo = context.getMethod().getName(); 
+            
+            
+            Object[] parametros = context.getParameters();
+            String argumentosTexto = Arrays.toString(parametros); 
 
-        System.out.println("El tiempo de ejecucion es: " +nombre +" "+ tiempo + "ms");
+            
+            Auditoria auditoria = new Auditoria();
+            auditoria.setNombreMetodo(nombreMetodo);
+            auditoria.setArgumentos(argumentosTexto);
+            auditoria.setFechaHoraEjecucion(fechaHoraInicio);
+            auditoria.setTiempoEjecucionMs(tiempoEjecucionMs);
 
-        return resultado;
+            this.auditoriaService.guardar(auditoria);
     }
+    return resultado;
 
+}
 }
