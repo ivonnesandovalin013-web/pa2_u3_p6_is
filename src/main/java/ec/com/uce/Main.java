@@ -4,9 +4,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import ec.com.uce.application.service.EstudianteService;
+import ec.com.uce.application.service.PaqueteService;
 import ec.com.uce.application.service.ReporteService;
-import ec.com.uce.domain.model.Estudiante2;
+import ec.com.uce.domain.model.Paquete;
 import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -22,23 +22,24 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ReporteService reporte;
+        private PaqueteService paqueteService;
 
         @Override
         public int run(String... args) throws Exception {
 
-            List<Reporte> lista = new ArrayList<>();
+            List<Paquete> lista = new ArrayList<>();
 
-            for (int i = 0; i < 10; i++) {
-                Reporte r1 = new Reporte();
+            for (int i = 0; i < 500; i++) {
+                Paquete p1 = new Paquete();
 
-                r1.setNombre("Archivo"+ i);
-                r1.setEstado("Urgente"+i);
-                r1.setFechaGeneracion(LocalDate.of(2025, 8, 2));
-                lista.add(r1);
+                p1.setPeso(20.1 + i);
+                p1.setDimensiones(15.2 + i);
+                p1.setTipoContenido("Fragil");
+                p1.setEstado("En transito "+i);
+                lista.add(p1);
             }
 
-            this.reporte.guardarListaDeReportes(lista);
+            this.paqueteService.guardarListaPaquetes(lista);
             return 0;
         }
 
