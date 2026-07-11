@@ -36,8 +36,12 @@ public class AuditarInterceptor {
             
             
             Object[] parametros = context.getParameters();
-            String argumentosTexto = Arrays.toString(parametros); 
-
+            String argumentosTexto = Arrays.toString(parametros);
+            
+            
+            if (argumentosTexto.length() > 255) {
+                argumentosTexto = argumentosTexto.substring(0, 252) + "...";
+                }
             
             Auditoria auditoria = new Auditoria();
             auditoria.setNombreMetodo(nombreMetodo);

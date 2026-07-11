@@ -15,6 +15,7 @@ public class PaqueteService {
     @Inject
     private PaqueteRepositoryImpl paqueteRepositoryImpl;
 
+    @MedirTiempo
     public void guardar(Paquete paquete){
 
         String nombreHilo = Thread.currentThread().getName();

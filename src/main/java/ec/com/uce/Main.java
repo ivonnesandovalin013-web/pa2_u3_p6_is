@@ -20,26 +20,24 @@ public class Main {
     }
 
     public static class App implements QuarkusApplication {
-
-        @Inject
-        private PaqueteService paqueteService;
+ @Inject
+        private ReporteService reporte;
 
         @Override
         public int run(String... args) throws Exception {
 
-            List<Paquete> lista = new ArrayList<>();
+            List<Reporte> lista = new ArrayList<>();
 
-            for (int i = 0; i < 500; i++) {
-                Paquete p1 = new Paquete();
+            for (int i = 0; i < 100000; i++) {
+                Reporte r1 = new Reporte();
 
-                p1.setPeso(20.1 + i);
-                p1.setDimensiones(15.2 + i);
-                p1.setTipoContenido("Fragil");
-                p1.setEstado("En transito "+i);
-                lista.add(p1);
+                 r1.setNombre("Archivo"+ i);
+                r1.setEstado("Urgente"+i);
+                r1.setFechaGeneracion(LocalDate.of(2025, 8, 2));
+                lista.add(r1);
             }
 
-            this.paqueteService.guardarListaPaquetes(lista);
+            this.reporte.guardarListaDeReportes(lista);
             return 0;
         }
 
