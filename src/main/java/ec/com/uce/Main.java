@@ -29,17 +29,18 @@ public class Main {
 
             List<Paquete> lista = new ArrayList<>();
 
-            for (int i = 0; i < 500; i++) {
+            for (int i = 0; i < 500000; i++) {
                 Paquete p1 = new Paquete();
 
                 p1.setPeso(20.1 + i);
                 p1.setDimensiones(15.2 + i);
-                p1.setTipoContenido("Fragil");
+                p1.setTipoContenido("Fragil "+ i);
                 p1.setEstado("En transito "+i);
                 lista.add(p1);
             }
 
-            this.paqueteService.guardarListaPaquetes(lista);
+            //this.paqueteService.guardarListaPaquetes(lista);
+            this.paqueteService.guardarListaPaquetesParalelo(lista);
             return 0;
         }
 

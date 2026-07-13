@@ -21,11 +21,11 @@ public class PaqueteService {
         System.out.println("nombre del hilo Reporte Service: " + nombreHilo );
         System.out.println("ID: "+Thread.currentThread().threadId());
 
-        try {
+        /*try {
             Thread.sleep(200);
         } catch (Exception e) {
            
-        }
+        }*/
 
         this.paqueteRepositoryImpl.persist(paquete);
 
@@ -37,5 +37,13 @@ public class PaqueteService {
             this.guardar(p);
         }
     }
+
+    @Auditar
+    public void guardarListaPaquetesParalelo(List<Paquete> lista){
+        lista.parallelStream().forEach(paqueteRepositoryImpl->{
+            this.guardar(paqueteRepositoryImpl);
+        });
+    }
+
 
 }
